@@ -19,7 +19,7 @@
 
   // Albanian lives in the HTML. English is the only dictionary.
   const EN = {
-    "meta.title": "QR menus for cafés and bars in Skopje | Kasio Digital",
+    "meta.title": "QR menus for restaurants and locals in Skopje | Kasio Digital",
     "meta.description": "QR menus for cafés and bars in Skopje. Change prices yourself from your phone, 0 MKD a month. Free preview with 10 items from your menu.",
     "a11y.skip": "Skip to content",
     "a11y.language": "Language",
