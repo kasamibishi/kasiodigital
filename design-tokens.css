@@ -1,0 +1,128 @@
+/*
+ * Kasio Digital design tokens. Single source of truth.
+ * Only :root and media queries that re-declare tokens live here.
+ *
+ * WCAG contrast on canvas / on surface:
+ *   ink          17.49 / 15.92
+ *   ink-muted     9.21 /  8.38
+ *   ink-meta      6.13 /  5.58
+ *   accent       10.74 /  9.78
+ *   line-control  ~3.3        UI boundaries (3:1 minimum)
+ *   line          ~1.5        decorative dividers only
+ *   on-accent over accent: 10.74
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Primitives */
+  --navy-950: #0a0f1c;
+  --navy-900: #111a2b;
+  --navy-800: #1b2539;
+  --slate-600: #50698a;
+  --slate-400: #8593a8;
+  --slate-300: #a9b5c6;
+  --slate-50: #f2f5f9;
+  --cyan-400: #00d4fa;
+  --cyan-300: #5ce3fc;
+
+  /* Roles: surfaces and lines */
+  --color-canvas: var(--navy-950);
+  --color-surface: var(--navy-900);
+  --color-line: var(--navy-800);
+  --color-line-control: var(--slate-600);
+  --color-bubble-out: var(--navy-800);   /* question the visitor tapped */
+
+  /* Roles: text */
+  --color-ink: var(--slate-50);
+  --color-ink-muted: var(--slate-300);
+  --color-ink-meta: var(--slate-400);
+
+  /* Roles: accent. Primary action, prices, step numbers, brand mark. Nothing else. */
+  --color-accent: var(--cyan-400);
+  --color-accent-hover: var(--cyan-300);
+  --color-on-accent: var(--navy-950);
+
+  /* Focus ring is ink so it stays visible on the cyan button too */
+  --color-focus: var(--slate-50);
+  --focus-width: 2px;
+  --focus-offset: 3px;
+
+  /* Type: one variable family, three widths do three jobs */
+  --font-sans: "Archivo", "Arial Narrow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --stretch-display: 118%;   /* headings, prices, step numerals */
+  --stretch-body: 100%;      /* reading text */
+  --stretch-meta: 88%;       /* small labels, units, captions */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-display: 800;
+
+  /* Type scale (fluid, 390px to 1440px) */
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --text-display: clamp(2.25rem, 1.55rem + 3.2vw, 4.5rem);
+  --text-price: clamp(2.5rem, 1.8rem + 3.4vw, 4.75rem);
+
+  --leading-display: 1.02;
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.6;
+
+  --tracking-display: -0.025em;
+  --tracking-tight: -0.01em;
+  --measure: 60ch;
+  --measure-narrow: 44ch;
+
+  /* Space: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --space-section: clamp(4rem, 2.8rem + 5vw, 8rem);
+  --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
+
+  /* Layout */
+  --container-max: 76rem;
+  --tap-target: 2.75rem;        /* 44px */
+  --action-bar-height: 4.5rem;  /* mobile sticky WhatsApp bar */
+  --shot-width: 22rem;          /* demo capture display width */
+  --shot-width-tablet: clamp(15rem, 34vw, 22rem);
+
+  /* Shape: small radius on controls and the capture only. No shadows. */
+  --border-width: 1px;
+  --radius-control: 2px;
+  --radius-media: 6px;
+  --radius-bubble: 14px;  /* chat bubbles and question chips */
+
+  /* Icons and fixed sizes */
+  --icon-md: 1.25rem;
+  --icon-brand: 1.75rem;
+  --button-height: 3.25rem;
+  --button-min-width: 15rem;  /* buttons stack below this on phones */
+  --step-num-col: 3rem;
+  --chat-max: 40rem;
+
+  /* Motion: color feedback only */
+  --duration-fast: 150ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --z-action-bar: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+  }
+}
