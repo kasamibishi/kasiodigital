@@ -6,8 +6,8 @@
  */
 window.KD_I18N = {
   sq: {
-    "meta.title": "Meny QR për kafene dhe bare në Shkup | Kasio Digital",
-    "meta.description": "Meny QR për kafene dhe bare në Shkup. Çmimet i ndryshoni vetë nga telefoni, 0 MKD në muaj. Provë falas me 10 artikuj nga menyja juaj.",
+    "meta.title": "Meny QR për kafene dhe lokale në Shkup | Kasio Digital", // TODO-REVIEW
+    "meta.description": "Meny QR për kafene dhe lokale në Shkup. Çmimet i ndryshoni vetë nga telefoni, 0 MKD në muaj. Provë falas me 10 artikuj nga menyja juaj.", // TODO-REVIEW
     "a11y.skip": "Kaloni te përmbajtja",
     "a11y.language": "Gjuha",
     "a11y.sections": "Seksionet", // TODO-REVIEW
@@ -190,8 +190,8 @@ window.KD_I18N = {
   },
 
   en: {
-    "meta.title": "QR menus for cafés and bars in Skopje | Kasio Digital",
-    "meta.description": "QR menus for cafés and bars in Skopje. Change prices yourself from your phone, 0 MKD a month. Free preview with 10 items from your menu.",
+    "meta.title": "QR menus for cafés and venues in Skopje | Kasio Digital",
+    "meta.description": "QR menus for cafés and venues in Skopje. Change prices yourself from your phone, 0 MKD a month. Free preview with 10 items from your menu.",
     "a11y.skip": "Skip to content",
     "a11y.language": "Language",
     "a11y.sections": "Sections",
@@ -199,7 +199,7 @@ window.KD_I18N = {
     "nav.menu": "QR menu",
     "nav.websites": "Websites",
 
-    "hero.title": "QR menus for Skopje cafés and bars.",
+    "hero.title": "QR menus for Skopje cafés and venues.",
     "hero.lead": "Guests scan the code at the table and read your menu on their phone. You change prices yourself, from your own phone. No monthly fee.",
     "hero.note": "We build a free preview with 10 items from your menu within 5 days. You pay only if you go ahead.",
     "hero.websites": "Need a website instead?",
