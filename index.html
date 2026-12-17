@@ -5,17 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="meta.title">Meny QR për kafene dhe bare në Shkup | Kasio Digital</title>
   <meta name="claude:search" content="Landing page for Kasio Digital, a Skopje studio selling self-editable QR menus to cafés and bars. Visitors read the offer, the free 10-item preview, what is included, prices in MKD and EUR, and an FAQ, then message on WhatsApp. Dark navy page with cyan accents and a screenshot of a demo café menu, in Albanian with an English toggle.">
-  <meta name="description" data-i18n-attr="content:meta.description" content="Meny QR për restaurante dhe lokalet në Shkup. Çmimet i ndryshoni vetë nga telefoni, 0 MKD në muaj. Provë falas me 10 artikuj nga menyja juaj.">
+  <meta name="description" data-i18n-attr="content:meta.description" content="Meny QR për kafene dhe bare në Shkup. Çmimet i ndryshoni vetë nga telefoni, 0 MKD në muaj. Provë falas me 10 artikuj nga menyja juaj.">
   <meta name="theme-color" content="#0A0F1C">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sq_AL">
-  <meta property="og:title" content="Meny QR për kafene dhe bare në Shkup | Kasio Digital">
+  <meta property="og:title" content="Meny QR për restaurante dhe lokale në Shkup | Kasio Digital">
   <meta property="og:description" content="Çmimet i ndryshoni vetë nga telefoni. 0 MKD në muaj. Provë falas me 10 artikuj nga menyja juaj.">
-  <!-- og:image must be absolute. GitHub Pages redirects this URL to the custom domain once one is set. -->
-  <meta property="og:image" content="https://kasamibishi.github.io/kasiodigital/assets/og-image.png">
+  <!-- og:image must be absolute. -->
+  <meta property="og:image" content="https://kasiodigital.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="sq" href="https://kasiodigital.com/?lang=sq">
+  <link rel="alternate" hreflang="en" href="https://kasiodigital.com/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://kasiodigital.com/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +26,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap">
   <link rel="stylesheet" href="./design-tokens.css">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./i18n.js" defer></script>
   <script src="./app.js" defer></script>
+  <script src="./builder.js" defer></script>
+  <script src="./ui.js" defer></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -74,7 +80,16 @@
     </div>
   </header>
 
+  <!-- Switches between the two views. Without JS both views show and these are jump links. -->
+  <nav class="views" aria-label="Seksionet" data-i18n-attr="aria-label:a11y.sections">
+    <ul class="container views__list">
+      <li><a class="views__link" href="#menu" data-view-link="menu" data-i18n="nav.menu">Meny QR</a></li>
+      <li><a class="views__link" href="#websites" data-view-link="websites" data-i18n="nav.websites">Faqe web</a></li>
+    </ul>
+  </nav>
+
   <main id="main" tabindex="-1">
+    <div id="menu" data-view="menu">
 
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero__copy">
@@ -92,6 +107,7 @@
           </a>
         </div>
         <p class="hero__note" data-i18n="hero.note">Ju bëjmë provë falas me 10 artikuj nga menyja juaj, brenda 5 ditëve. Paguani vetëm nëse vazhdoni.</p>
+        <p class="hero__alt"><a class="text-link" href="#websites" data-i18n="hero.websites">Po kërkoni një faqe interneti?</a></p>
       </div>
 
       <figure class="shot">
@@ -101,6 +117,10 @@
         <figcaption class="shot__caption">
           <span data-i18n="shot.caption">Kafe Demo, ashtu siç e sheh klienti.</span>
           <a class="text-link" href="https://demo.kasiodigital.com" target="_blank" rel="noopener noreferrer">demo.kasiodigital.com</a>
+          <span class="shot__more">
+            <span data-i18n="shot.live">Një meny e vërtetë: Burger Zone, Shkup.</span>
+            <a class="text-link" href="https://burgerzone.kasiodigital.com" target="_blank" rel="noopener noreferrer">burgerzone.kasiodigital.com</a>
+          </span>
         </figcaption>
       </figure>
     </section>
@@ -221,9 +241,36 @@
           <p class="scope__note" data-i18n="scope.out.note">Klientët e shohin menynë dhe çmimet. Porosia mbetet te kamarieri, si sot.</p>
         </div>
       </div>
+      <p class="scope__extras" data-i18n="scope.extras">Shtesa: foto që i jepni ju, ose një gjuhë e tretë. Çmimi caktohet pas një bisede të shkurtër.</p>
     </section>
 
-    <section class="band" aria-labelledby="price-title">
+    <section class="section container proof" aria-labelledby="proof-title">
+      <div class="proof__body">
+        <h2 class="section-title" id="proof-title" data-i18n="proof.title">Burger Zone, Shkup</h2>
+        <p class="section-lead" data-i18n="proof.lead">Një meny e vërtetë, në përdorim.</p>
+        <p class="proof__link"><a class="text-link" href="https://burgerzone.kasiodigital.com" target="_blank" rel="noopener noreferrer">burgerzone.kasiodigital.com</a></p>
+        <ul class="proof__list">
+          <li class="scope__row">
+            <svg class="icon icon--in" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+            <span data-i18n="proof.1">Burgerët, pijet dhe shtesat në skeda të veçanta, me çmimet në denarë.</span>
+          </li>
+          <li class="scope__row">
+            <svg class="icon icon--in" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+            <span data-i18n="proof.2">Burgerët e zgjedhur në krye, me foto.</span>
+          </li>
+          <li class="scope__row">
+            <svg class="icon icon--in" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+            <span data-i18n="proof.3">Menyja lexohet në shqip, maqedonisht dhe anglisht.</span>
+          </li>
+        </ul>
+        <p class="proof__note" data-i18n="proof.note">Burger Zone ka foto dhe tre gjuhë, si shtesa.</p>
+      </div>
+      <a class="proof__shot" href="https://burgerzone.kasiodigital.com" target="_blank" rel="noopener noreferrer" aria-label="Hapni Burger Zone" data-i18n-attr="aria-label:proof.link">
+        <img class="shot__img" src="./assets/burger-zone-390.webp" width="387" height="615" loading="lazy" alt="Burger Zone në telefon: burgerët e zgjedhur me foto dhe çmim në denarë, skedat Burgerët, Pijet dhe Shtesat, dhe lista e burgerëve me çmime." data-i18n-attr="alt:proof.alt">
+      </a>
+    </section>
+
+    <section class="band" id="price" aria-labelledby="price-title">
       <div class="container pricing">
       <div class="pricing__lead">
         <h2 class="section-title" id="price-title" data-i18n="price.title">Çmimi</h2>
@@ -262,7 +309,7 @@
       </div>
     </section>
 
-    <section class="section container split" aria-labelledby="faq-title">
+    <section class="section container split" id="faq" aria-labelledby="faq-title">
       <div class="split__head">
         <h2 class="section-title" id="faq-title" data-i18n="faq.title">Pyetje që na bëjnë</h2>
       </div>
@@ -273,15 +320,15 @@
         </details>
         <details class="faq__item">
           <summary class="faq__q"><span data-i18n="faq.2.q">A paguaj diçka çdo muaj?</span><svg class="icon faq__icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
-          <p class="faq__a" data-i18n="faq.2.a">Jo. Hostingu kushton 0 MKD. Paguani vetëm domenin, nëse doni adresë me emrin e lokalit: 650–1.000 MKD (€10,50–€16) në vit. Pa domen, menyja hapet në një adresë falas si kafe-demo-7wc.pages.dev.</p>
+          <p class="faq__a" data-i18n="faq.2.a">Jo. Hostingu kushton 0 MKD. Paguani vetëm domenin, nëse doni adresë me emrin e lokalit: 650–1.000 MKD (€10,50–€16) në vit. Pa domen, menyja hapet në një adresë falas: emri-i-lokalit.kasiodigital.com.</p>
         </details>
         <details class="faq__item">
           <summary class="faq__q"><span data-i18n="faq.3.q">Cilat gjuhë mund të ketë menyja?</span><svg class="icon faq__icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
-          <p class="faq__a" data-i18n="faq.3.a">Zgjidhni 2: shqip, maqedonisht ose anglisht. Tekstin në maqedonisht e kontrolloni ju para publikimit.</p>
+          <p class="faq__a" data-i18n="faq.3.a">Zgjidhni 2: shqip, maqedonisht ose anglisht. Tekstin në maqedonisht e kontrolloni ju para publikimit. Gjuha e tretë mund të shtohet si shtesë.</p>
         </details>
         <details class="faq__item">
           <summary class="faq__q"><span data-i18n="faq.4.q">A mund të porosisin klientët nga menyja?</span><svg class="icon faq__icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
-          <p class="faq__a" data-i18n="faq.4.a">Jo. Menyja tregon artikujt dhe çmimet. Nuk ka porosi online, pagesë me kartelë apo foto të artikujve.</p>
+          <p class="faq__a" data-i18n="faq.4.a">Jo. Menyja tregon artikujt dhe çmimet. Nuk ka porosi online apo pagesë me kartelë. Foto të artikujve nuk janë në paketën standarde, por mund të shtohen si shtesë.</p>
         </details>
         <details class="faq__item">
           <summary class="faq__q"><span data-i18n="faq.5.q">Me kë flas?</span><svg class="icon faq__icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
@@ -334,6 +381,217 @@
         </div>
       </div>
     </section>
+    </div>
+
+    <!-- Second view: custom websites -->
+    <div id="websites" data-view="websites">
+      <section class="section container" aria-labelledby="websites-title">
+        <div class="split__head">
+          <h1 class="section-title" id="websites-title" data-i18n="web.title">Faqe interneti me porosi</h1>
+          <p class="section-lead" data-i18n="web.lead">Kur një meny nuk mjafton, ndërtoj faqe interneti për biznesin tuaj.</p>
+        </div>
+        <article class="work">
+          <a class="work__shot" href="https://toscaparfume.com" target="_blank" rel="noopener noreferrer" aria-label="Hapni toscaparfume.com" data-i18n-attr="aria-label:web.tosca.link">
+          <img class="work__img" src="./assets/tosca-catalogue.webp" width="843" height="482" loading="lazy" alt="Katalogu i Tosca Parfume: tre parfume me foto, emër, çmim në denarë dhe butonin për porosi." data-i18n-attr="alt:web.tosca.alt">
+        </a>
+          <div class="work__body">
+            <h3 class="work__name">Tosca Parfume</h3>
+            <p><a class="text-link" href="https://toscaparfume.com" target="_blank" rel="noopener noreferrer">toscaparfume.com</a></p>
+            <ul class="work__list">
+              <li class="scope__row">
+                <svg class="icon icon--in" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <span data-i18n="web.tosca.1">Klientët kërkojnë parfumin sipas emrit ose markës, dhe e filtrojnë katalogun.</span>
+              </li>
+              <li class="scope__row">
+                <svg class="icon icon--in" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <span data-i18n="web.tosca.2">Çdo parfum ka çmimin në denarë dhe butonin e vet për porosi.</span>
+              </li>
+              <li class="scope__row">
+                <svg class="icon icon--in" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <span data-i18n="web.tosca.3">Faqja lexohet në shqip, maqedonisht dhe anglisht.</span>
+              </li>
+            </ul>
+            <p class="work__who" data-i18n="web.who">Çdo faqe e ndërtoj vetë. Kasam Ibishi, zhvillues web në Shkup.</p>
+          <a class="button button--primary work__cta" href="https://wa.me/38975221452?text=P%C3%ABrsh%C3%ABndetje%2C%20dua%20nj%C3%AB%20ofert%C3%AB%20p%C3%ABr%20nj%C3%AB%20faqe%20interneti." data-wa="quote" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+              <span data-i18n="web.cta">Kërkoni ofertë në WhatsApp</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <section class="band" aria-labelledby="wsteps-title">
+        <div class="container split">
+          <div class="split__head">
+            <h2 class="section-title" id="wsteps-title" data-i18n="web.steps.title">Si funksionon</h2>
+          </div>
+          <ol class="steps">
+            <li class="steps__item">
+              <span class="steps__num" aria-hidden="true">1</span>
+              <div>
+                <h3 class="steps__title" data-i18n="web.s1.title">Na shkruani në WhatsApp çfarë ju duhet.</h3>
+                <p class="steps__text" data-i18n="web.s1.text">Mjafton një përshkrim i shkurtër i biznesit dhe i asaj që duhet të bëjë faqja.</p>
+              </div>
+            </li>
+            <li class="steps__item">
+              <span class="steps__num" aria-hidden="true">2</span>
+              <div>
+                <h3 class="steps__title" data-i18n="web.s2.title">Pas një bisede të shkurtër merrni çmimin.</h3>
+                <p class="steps__text" data-i18n="web.s2.text">Ju them çmimin para se të filloj punën.</p>
+              </div>
+            </li>
+            <li class="steps__item">
+              <span class="steps__num" aria-hidden="true">3</span>
+              <div>
+                <h3 class="steps__title" data-i18n="web.s3.title">Ndërtoj faqen dhe ju e shihni.</h3>
+                <p class="steps__text" data-i18n="web.s3.text">Ju e shihni faqen para se të publikohet.</p>
+              </div>
+            </li>
+            <li class="steps__item">
+              <span class="steps__num" aria-hidden="true">4</span>
+              <div>
+                <h3 class="steps__title" data-i18n="web.s4.title">Faqja publikohet.</h3>
+                <p class="steps__text" data-i18n="web.s4.text">Ju dërgoj adresën e faqes.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section container split" aria-labelledby="wdecide-title">
+        <div class="split__head">
+          <h2 class="section-title" id="wdecide-title" data-i18n="web.decide.title">Çfarë vendosim në bisedë</h2>
+        </div>
+        <ul class="scope__list">
+            <li class="scope__row">
+              <svg class="icon icon--in" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+              <span data-i18n="web.decide.1">Çfarë faqesh ose katalogu ju duhen.</span>
+            </li>
+            <li class="scope__row">
+              <svg class="icon icon--in" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+              <span data-i18n="web.decide.2">Në cilat gjuhë lexohet faqja.</span>
+            </li>
+            <li class="scope__row">
+              <svg class="icon icon--in" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+              <span data-i18n="web.decide.3">A porosisin klientët me WhatsApp, apo vetëm ju kontaktojnë.</span>
+            </li>
+            <li class="scope__row">
+              <svg class="icon icon--in" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+              <span data-i18n="web.decide.4">Domeni juaj: 650–1.000 MKD (€10,50–€16) në vit, paguhet te regjistruesi.</span>
+            </li>
+            <li class="scope__row">
+              <svg class="icon icon--in" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+              <span data-i18n="web.decide.5">Kush i jep tekstet dhe fotot.</span>
+            </li>
+            <li class="scope__row">
+              <svg class="icon icon--in" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+              <span data-i18n="web.decide.6">A duhet që klientët të hyjnë në llogari ose të rezervojnë, dhe si e ndryshoni vetë përmbajtjen.</span>
+            </li>
+        </ul>
+      </section>
+
+      <section class="section container split" aria-labelledby="wfaq-title">
+        <div class="split__head">
+          <h2 class="section-title" id="wfaq-title" data-i18n="web.faq.title">Pyetje për faqet e internetit</h2>
+        </div>
+        <div class="faq">
+            <details class="faq__item">
+              <summary class="faq__q"><span data-i18n="web.faq.1.q">Sa kushton?</span><svg class="icon faq__icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+              <p class="faq__a" data-i18n="web.faq.1.a">Çmimi varet nga ajo që ju duhet. Pas një bisede të shkurtër ju them çmimin.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span data-i18n="web.faq.2.q">Sa zgjat?</span><svg class="icon faq__icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+              <p class="faq__a" data-i18n="web.faq.2.a">Varet nga madhësia e faqes. Afatin ua them bashkë me çmimin.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span data-i18n="web.faq.3.q">A më duhet domen?</span><svg class="icon faq__icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+              <p class="faq__a" data-i18n="web.faq.3.a">Për një faqe biznesi rekomandoj domenin tuaj, si toscaparfume.com. Kushton 650–1.000 MKD (€10,50–€16) në vit dhe paguhet te regjistruesi.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span data-i18n="web.faq.4.q">Në cilat gjuhë mund të jetë?</span><svg class="icon faq__icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+              <p class="faq__a" data-i18n="web.faq.4.a">Në gjuhët që zgjidhni. Tosca Parfume lexohet në shqip, maqedonisht dhe anglisht.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span data-i18n="web.faq.5.q">A mund të porosisin klientët?</span><svg class="icon faq__icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+              <p class="faq__a" data-i18n="web.faq.5.a">Po, mund të shtohen butona për porosi në WhatsApp, si te Tosca Parfume.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q"><span data-i18n="web.faq.6.q">A mund të hyjnë në llogari ose të rezervojnë klientët?</span><svg class="icon faq__icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+              <p class="faq__a" data-i18n="web.faq.6.a">Është e mundur, por është projekt më i madh. Pas bisedës ju them nëse nevojitet dhe sa kushton.</p>
+            </details>
+        </div>
+      </section>
+
+      <!-- Website brief. Hidden without JS; builder.js shows it. -->
+      <section class="band" id="brief" aria-labelledby="brief-title" hidden>
+        <div class="container split">
+        <div class="split__head">
+          <h2 class="section-title" id="brief-title" data-i18n="brief.title">Përgatitni mesazhin tuaj</h2>
+          <p class="section-lead" data-i18n="brief.lead">Dy hapa, pastaj e dërgoni vetë në WhatsApp. Faqja nuk i ruan përgjigjet.</p>
+        </div>
+        <form class="brief" novalidate>
+          <div class="brief__step" data-step="1">
+          <p class="brief__progress" data-i18n="brief.progress.1">Hapi 1 nga 2</p>
+          <fieldset class="brief__group" aria-describedby="brief-error">
+            <legend class="brief__legend" data-i18n="brief.business.legend">Çfarë biznesi keni?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="business" value="cafe"><span data-i18n="brief.business.cafe">Kafene</span></label>
+              <label class="choice"><input type="radio" name="business" value="pizzeria"><span data-i18n="brief.business.pizzeria">Piceri</span></label>
+              <label class="choice"><input type="radio" name="business" value="restaurant"><span data-i18n="brief.business.restaurant">Restorant</span></label>
+              <label class="choice"><input type="radio" name="business" value="shop"><span data-i18n="brief.business.shop">Dyqan</span></label>
+              <label class="choice"><input type="radio" name="business" value="other"><span data-i18n="brief.business.other">Tjetër</span></label>
+            </div>
+          </fieldset>
+          <p class="brief__error" id="brief-error" role="alert" hidden data-i18n="brief.error.business">Zgjidhni llojin e biznesit.</p>
+          <fieldset class="brief__group">
+            <legend class="brief__legend" data-i18n="brief.extras.legend">Shtesa (opsionale)</legend>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="extras" value="catalogue"><span data-i18n="brief.extras.catalogue">Katalog me kërkim</span></label>
+              <label class="choice"><input type="checkbox" name="extras" value="order"><span data-i18n="brief.extras.order">Porosi me WhatsApp</span></label>
+              <label class="choice"><input type="checkbox" name="extras" value="multilang"><span data-i18n="brief.extras.multilang">Disa gjuhë</span></label>
+              <label class="choice"><input type="checkbox" name="extras" value="domain"><span data-i18n="brief.extras.domain">Domeni im</span></label>
+            </div>
+          </fieldset>
+          <label>
+            <span class="brief__legend" data-i18n="brief.note.label">Diçka tjetër? (opsionale, deri në 200 karaktere)</span>
+            <input class="brief__input" type="text" name="note" maxlength="200" autocomplete="off">
+          </label>
+          <div class="brief__nav">
+            <button type="submit" class="button button--primary" data-i18n="brief.next">Vazhdoni</button>
+          </div>
+          </div>
+
+          <div class="brief__step" data-step="2" hidden>
+          <p class="brief__progress" data-i18n="brief.progress.2">Hapi 2 nga 2</p>
+          <h3 class="brief__legend" tabindex="-1" data-i18n="brief.preview.title">Kontrolloni mesazhin</h3>
+          <div class="brief__preview" aria-live="polite">
+            <p class="brief__price" data-i18n="brief.price.web">Çmimi caktohet pas një bisede të shkurtër.</p>
+            <p class="brief__domain tnum" hidden data-i18n="brief.price.domain">Domeni: 650–1.000 MKD (€10,50–€16) në vit, paguhet te regjistruesi.</p>
+            <p class="brief__message chat__msg chat__msg--out"></p>
+          </div>
+          <div class="brief__nav">
+            <button type="button" class="button button--quiet" data-back data-i18n="brief.back">Kthehuni</button>
+            <a class="button button--primary brief__send" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+              <span data-i18n="brief.send">Hapeni në WhatsApp</span>
+            </a>
+          </div>
+          </div>
+        </form>
+        </div>
+      </section>
+
+      <div class="container contact-row">
+        <a class="contact-link" href="tel:+38975221452">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
+          <span class="tnum">+389 75 221 452</span>
+        </a>
+        <a class="contact-link" href="https://instagram.com/kasiodigital" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>
+          <span>@kasiodigital</span>
+        </a>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">

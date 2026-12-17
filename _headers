@@ -1,0 +1,6 @@
+# Cloudflare Pages response headers.
+# The sha256 in style-src is the <style> block of 404.html: recompute it if that block changes.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'sha256-bz+LPJhTI14plA71IEkM/LLKCPGw8bn/bK2K39vmeWE='; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

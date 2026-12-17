@@ -327,6 +327,18 @@ main:focus {
 }
 
 
+.hero__alt {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.hero__alt a,
+.work__body p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}
+
 .shot {
   width: 100%;
   max-width: var(--shot-width);
@@ -368,6 +380,14 @@ main:focus {
   color: var(--color-ink-meta);
   font-stretch: var(--stretch-meta);
   font-size: var(--text-sm);
+}
+
+/* Second example on its own line under the demo caption */
+.shot__more {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
 }
 
 /* Raised full-bleed bands: free preview and price alternate with the dark sections */
@@ -489,6 +509,14 @@ main:focus {
 .icon--out,
 .scope__row--out {
   color: var(--color-ink-meta);
+}
+
+.scope__extras {
+  max-width: var(--measure);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-line-control);
+  color: var(--color-ink-muted);
 }
 
 .scope__note {
@@ -710,6 +738,291 @@ main:focus {
   color: var(--color-accent-hover);
 }
 
+/* Real client menu: text first, one phone capture beside it from 768px */
+.proof {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-areas:
+    "body"
+    "shot";
+}
+
+.proof__body {
+  grid-area: body;
+}
+
+.proof__link {
+  margin-top: var(--space-4);
+}
+
+.proof__list {
+  margin-top: var(--space-4);
+}
+
+.proof__note {
+  max-width: var(--measure-narrow);
+  margin-top: var(--space-4);
+  color: var(--color-ink-meta);
+  font-size: var(--text-sm);
+}
+
+/* A light page on the dark site: a control-weight border defines its edge */
+.proof__shot {
+  grid-area: shot;
+  display: block;
+  align-self: start;
+  max-width: 16rem;
+  aspect-ratio: 387 / 615;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-line-control);
+  border-radius: var(--radius-media);
+}
+
+/* Custom websites: one real project, shown as a capture of the live site */
+.work {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-7);
+}
+
+.work__shot {
+  display: block;
+  align-self: start;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-line-control);
+  border-radius: var(--radius-media);
+}
+
+.work__img {
+  width: 100%;
+}
+
+.work__name {
+  font-stretch: var(--stretch-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.work__list {
+  margin-top: var(--space-4);
+}
+
+.work__who {
+  margin-top: var(--space-4);
+  color: var(--color-ink-muted);
+}
+
+.work__cta {
+  width: 100%;
+  margin-top: var(--space-4);
+}
+
+/* View switch: sticks under the thumb, never moves the page */
+html {
+  scroll-padding-top: calc(var(--tap-target) + var(--space-3));
+}
+
+.views {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-views);
+  padding-top: env(safe-area-inset-top);
+  background: var(--color-canvas);
+  border-bottom: var(--border-width) solid var(--color-line);
+}
+
+.views__list {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.views__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-ink-muted);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.views__link:hover {
+  color: var(--color-ink);
+}
+
+.views__link[aria-current="page"] {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.6em;
+}
+
+[data-view="websites"] > .section:first-child {
+  padding-top: var(--space-7);
+}
+
+/* Website brief: native radios and checkboxes drawn as chips */
+#brief[hidden],
+.brief [hidden] {
+  display: none;
+}
+
+.brief {
+  max-width: var(--chat-max);
+}
+
+.brief__step {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.brief__progress {
+  color: var(--color-ink-meta);
+  font-stretch: var(--stretch-meta);
+  font-size: var(--text-sm);
+}
+
+.brief__group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.brief__legend {
+  display: block;
+  margin-bottom: var(--space-3);
+  padding: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.choice {
+  position: relative;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-line-control);
+  border-radius: var(--radius-bubble);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  pointer-events: none;
+}
+
+.choice input:checked + span {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+.choice input:focus-visible + span {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+@media (forced-colors: active) {
+  .choice input:checked + span {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+.brief__input {
+  width: 100%;
+  min-height: var(--button-height);
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--color-line-control);
+  border-radius: var(--radius-control);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.brief__error {
+  font-weight: var(--weight-semibold);
+}
+
+.brief__preview {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.brief__price {
+  color: var(--color-accent);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+}
+
+.brief__domain {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+/* The preview sits on a surface band, so the bubble takes the darker step */
+.brief__message {
+  justify-self: start;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.brief__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.brief__nav .button {
+  cursor: pointer;
+}
+
+.brief__nav .button--quiet {
+  background: transparent;
+}
+
+/* Scroll reveal: ui.js adds these only to blocks still below the fold */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-shift));
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--duration-reveal) var(--ease-standard), transform var(--duration-reveal) var(--ease-standard);
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .views {
+    position: static;
+  }
+}
+
 /* Closing */
 /* The one cyan surface on the page: the last thing a visitor sees is the action */
 .closing {
@@ -769,6 +1082,18 @@ main:focus {
   text-decoration-color: currentColor;
 }
 
+/* Phone and Instagram at the end of the websites view, on the dark canvas */
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  padding-block: var(--space-6);
+}
+
+.contact-row .contact-link {
+  color: var(--color-ink);
+}
+
 /* Footer */
 .site-footer {
   border-top: var(--border-width) solid var(--color-line);
@@ -813,6 +1138,10 @@ main:focus {
     flex: 0 0 auto;
   }
 
+  .work__cta {
+    width: auto;
+  }
+
   .hero {
     grid-template-columns: minmax(0, 1fr) var(--shot-width-tablet);
     gap: var(--space-7);
@@ -845,6 +1174,12 @@ main:focus {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-8);
   }
+
+  .proof {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    grid-template-areas: "shot body";
+    gap: var(--space-8);
+  }
 }
 
 /* 1024px and up */
@@ -862,6 +1197,11 @@ main:focus {
 
   .shot__link {
     aspect-ratio: 390 / 760;
+  }
+
+  .work {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-8);
   }
 
   .split {

@@ -1,116 +1,15 @@
-/* Language switch (SQ default, EN) and WhatsApp message links. Writes text with textContent only. */
+/* Language choice (SQ/EN) and WhatsApp message links. Copy lives in i18n.js. Writes text with textContent only. */
 (() => {
   "use strict";
 
   const STORAGE_KEY = "kd-lang";
-  const WHATSAPP = "https://wa.me/38975221452?text=";
+  const SITE = "https://kasiodigital.com/";
   const ATTRIBUTES = new Set(["alt", "aria-label", "content"]);
+  const DICTS = window.KD_I18N;
+  if (!DICTS) return; // i18n.js failed to load: the Albanian HTML stays as written.
 
-  const MESSAGES = {
-    sq: "Përshëndetje, dua provën falas me 10 artikuj. Po ju dërgoj foton e menysë.",
-    en: "Hello, I would like the free 10-item preview. I am sending a photo of my menu.",
-  };
-
-  // Opened from the chat's last chip: the owner types the question after the colon.
-  const OTHER_MESSAGES = {
-    sq: "Përshëndetje, kam një pyetje për menynë QR: ",
-    en: "Hello, I have a question about the QR menu: ",
-  };
-
-  // Albanian lives in the HTML. English is the only dictionary.
-  const EN = {
-    "meta.title": "QR menus for restaurants and locals in Skopje | Kasio Digital",
-    "meta.description": "QR menus for restaurants and locals in Skopje. Change prices yourself from your phone, 0 MKD a month. Free preview with 10 items from your menu.",
-    "a11y.skip": "Skip to content",
-    "a11y.language": "Language",
-
-    "hero.title": "QR menus for Skopje cafés and bars.",
-    "hero.lead": "Guests scan the code at the table and read your menu on their phone. You change prices yourself, from your own phone. No monthly fee.",
-    "hero.note": "We build a free preview with 10 items from your menu within 5 days. You pay only if you go ahead.",
-    "cta.send": "Send a photo of your menu",
-    "cta.demo": "Open the demo menu",
-    "cta.whatsapp": "Message on WhatsApp",
-    "cta.bar": "Free preview on WhatsApp",
-
-    "shot.link": "Open Kafe Demo",
-    "shot.alt": "Kafe Demo on a 390 pixel wide phone: the Coffee category with espresso 80, macchiato 80, cappuccino 110, Turkish coffee 70, frappé 120 and iced coffee 140 denars.",
-    "shot.caption": "Kafe Demo, as your guests see it.",
-
-    "preview.title": "Free preview with 10 items from your menu",
-    "preview.lead": "You see your own menu on your phone before you pay anything.",
-    "preview.s1.title": "Send us a photo of your menu on WhatsApp.",
-    "preview.s1.text": "One clear photo of the paper menu or the wall board is enough.",
-    "preview.s2.title": "Within 5 days you get a link with 10 of your items.",
-    "preview.s2.text": "Open it on your phone and show it to your staff.",
-    "preview.s3.title": "If you like it, we build the full menu in 10 days.",
-    "preview.s3.text": "50% deposit to start, 50% when you approve. If you don’t like it, you pay nothing.",
-
-    "edit.title": "You change the prices yourself",
-    "edit.lead": "The menu reads from a protected Google Sheet. Open it on your phone, change a price or mark an item as sold out, and the menu updates without calling us.",
-    "edit.text": "Columns and formatting are locked, so a typo cannot break the menu.",
-    "sheet.alt": "The Kafe Demo Google Sheet on a phone, with the price and available columns: prices from 50 to 190 denars, every item TRUE.",
-    "sheet.caption": "The Kafe Demo sheet on a phone. You only change the price and available columns.",
-    "edit.you.title": "You, free, as often as you like",
-    "edit.you.1": "Change prices",
-    "edit.you.2": "Mark items as sold out",
-    "edit.us.title": "If you want us to change them",
-    "edit.us.price": "600 MKD (€10)",
-    "edit.us.unit": "each time",
-
-    "scope.title": "What you get, and what you don’t",
-    "scope.in.title": "Included",
-    "scope.in.1": "A menu with up to 60 items, text only",
-    "scope.in.2": "2 languages of your choice: Albanian, Macedonian or English",
-    "scope.in.3": "The QR code as a file, ready to print",
-    "scope.in.4": "2 rounds of small edits before launch",
-    "scope.in.5": "30 days of free technical bug fixes after launch",
-    "scope.in.6": "Hosting with no monthly fee",
-    "scope.out.title": "Not included",
-    "scope.out.1": "Item photos",
-    "scope.out.2": "Online or WhatsApp ordering",
-    "scope.out.3": "Till (POS) connection or card payments",
-    "scope.out.4": "Printing QR codes or table stands",
-    "scope.out.note": "Guests see the menu and prices. Orders still go through your waiter, as they do today.",
-
-    "price.title": "Price",
-    "price.founding.mkd": "3,700 MKD",
-    "price.founding.eur": "€60, paid once",
-    "price.founding.who": "Founding price for the first 3 clients.",
-    "price.standard.name": "Standard price",
-    "price.standard.desc": "From the 4th client, paid once",
-    "price.standard.mkd": "6,200 MKD",
-    "price.standard.eur": "€100",
-    "price.hosting.name": "Hosting",
-    "price.hosting.desc": "Every month",
-    "price.hosting.mkd": "0 MKD",
-    "price.domain.name": "Your own domain, optional",
-    "price.domain.desc": "In your name, paid to the registrar every year",
-    "price.domain.mkd": "650–1,000 MKD",
-    "price.domain.eur": "€10.50–€16",
-    "price.terms.name": "Payment",
-    "price.terms.value": "50% upfront, 50% on approval",
-
-    "faq.title": "Questions we get",
-    "faq.1.q": "How long does it take?",
-    "faq.1.a": "The 10-item preview arrives within 5 days. The full menu is ready 10 days after you approve the text.",
-    "faq.2.q": "Do I pay anything monthly?",
-    "faq.2.a": "No. Hosting costs 0 MKD. You only pay for a domain if you want an address with your venue’s name: 650–1,000 MKD (€10.50–€16) a year. Without one, the menu opens on a free address like kafe-demo-7wc.pages.dev.",
-    "faq.3.q": "Which languages can the menu have?",
-    "faq.3.a": "Pick 2: Albanian, Macedonian or English. You check the Macedonian text before launch.",
-    "faq.4.q": "Can guests order from the menu?",
-    "faq.4.a": "No. The menu shows items and prices. There is no online ordering, card payment or item photos.",
-    "faq.5.q": "Who do I talk to?",
-    "faq.5.a": "Me, Kasam Ibishi, a web developer in Skopje. I build every menu myself. Message me on WhatsApp or Instagram.",
-
-    "chat.log": "Conversation with questions and answers",
-    "chat.chips": "Questions",
-    "chat.intro": "These are the most common questions. Pick one.",
-    "chat.other": "I have another question",
-
-    "closing.title": "Send us a photo of your menu.",
-    "closing.text": "I reply myself, on WhatsApp.",
-    "footer.who": "Kasam Ibishi, Skopje, North Macedonia",
-  };
+  /* Own keys only: ?lang=constructor must not pass. */
+  const isLang = (value) => value === "sq" || value === "en";
 
   const root = document.documentElement;
   const textNodes = [...document.querySelectorAll("[data-i18n]")];
@@ -118,19 +17,18 @@
   const langButtons = [...document.querySelectorAll("[data-lang]")];
   const waLinks = [...document.querySelectorAll("[data-wa]")];
 
-  // Snapshot the Albanian originals so switching back needs no second dictionary.
-  const SQ = {};
-  textNodes.forEach((el) => {
-    SQ[el.dataset.i18n] = el.textContent;
-  });
   const parseAttrs = (el) => el.dataset.i18nAttr.split(";").map((pair) => pair.split(":"));
-  attrNodes.forEach((el) => {
-    parseAttrs(el).forEach(([attr, key]) => {
-      if (ATTRIBUTES.has(attr)) SQ[key] = el.getAttribute(attr);
-    });
-  });
 
-  const DICTS = { sq: SQ, en: EN };
+  // The number is written once, in the page's own WhatsApp links.
+  const firstWa = waLinks[0] ? new URL(waLinks[0].href) : null;
+  const waBase = firstWa ? firstWa.origin + firstWa.pathname : "";
+
+  /* sq* reads Albanian, any other language reads English, unknown falls back to Albanian. */
+  const detect = () => {
+    const tag = String(navigator.language || "").toLowerCase();
+    if (!/^[a-z]{2,3}(-|$)/.test(tag) || tag.startsWith("und")) return "sq";
+    return tag.startsWith("sq") ? "sq" : "en";
+  };
 
   const readStored = () => {
     try {
@@ -146,6 +44,26 @@
     } catch {
       /* Storage blocked: the choice lasts for this page view only. */
     }
+  };
+
+  /* Two views in one document, picked by the address: #websites or anything else. */
+  const views = [...document.querySelectorAll("[data-view]")];
+  const viewLinks = [...document.querySelectorAll("[data-view-link]")];
+  const headerWa = document.querySelector(".header-phone");
+  const viewFromHash = () => (window.location.hash === "#websites" ? "websites" : "menu");
+  let view = viewFromHash();
+  // The ids only serve the no-JS jump links; without them the browser has nothing to scroll to.
+  views.forEach((el) => el.removeAttribute("id"));
+
+  const applyView = () => {
+    views.forEach((el) => {
+      el.hidden = el.dataset.view !== view;
+    });
+    viewLinks.forEach((link) => {
+      if (link.dataset.viewLink === view) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    if (headerWa) headerWa.dataset.wa = view === "websites" ? "quote" : "preview";
   };
 
   const render = (lang) => {
@@ -168,13 +86,23 @@
       button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
     });
 
-    const href = WHATSAPP + encodeURIComponent(MESSAGES[lang]);
-    const otherHref = WHATSAPP + encodeURIComponent(OTHER_MESSAGES[lang]);
     waLinks.forEach((link) => {
-      link.href = link.dataset.wa === "other" ? otherHref : href;
+      const message = dict[`wa.${link.dataset.wa || "preview"}`];
+      if (waBase && message) link.href = `${waBase}?text=${encodeURIComponent(message)}`;
     });
 
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.append(canonical);
+    }
+    canonical.href = `${SITE}?lang=${lang}`;
+
+    if (view === "websites") document.title = dict["meta.title.web"];
+
     chat.refresh();
+    document.dispatchEvent(new CustomEvent("kd:lang"));
   };
 
   /*
@@ -184,7 +112,7 @@
    */
   const chat = (() => {
     const box = document.querySelector(".chat");
-    const items = [...document.querySelectorAll(".faq__item")];
+    const items = box ? [...box.parentElement.children].filter((el) => el.classList.contains("faq__item")) : [];
     if (!box || !items.length) return { refresh() {} };
 
     const log = box.querySelector(".chat__log");
@@ -257,7 +185,7 @@
    * No transition: it appears and disappears instantly. Without JS it is always shown.
    */
   const bar = document.querySelector(".action-bar");
-  const anchors = [...document.querySelectorAll(".hero__actions, .closing__actions")];
+  const anchors = [...document.querySelectorAll(".hero__actions, [data-view=websites], .closing__actions")];
   if (bar && anchors.length && "IntersectionObserver" in window) {
     const onScreen = new Set();
     const barObserver = new IntersectionObserver((entries) => {
@@ -270,13 +198,21 @@
     anchors.forEach((anchor) => barObserver.observe(anchor));
   }
 
-  const setLang = (lang) => {
-    if (!DICTS[lang]) return;
-    store(lang);
+  /* The address bar always names the language, so a link copied into a DM opens the same way. */
+  const writeUrl = (lang) => {
     const url = new URL(window.location.href);
-    if (lang === "sq") url.searchParams.delete("lang");
-    else url.searchParams.set("lang", lang);
-    window.history.replaceState(null, "", url);
+    url.searchParams.set("lang", lang);
+    try {
+      window.history.replaceState(window.history.state, "", url);
+    } catch {
+      /* Some in-app browsers and file:// refuse; the page still works. */
+    }
+  };
+
+  const setLang = (lang) => {
+    if (!isLang(lang)) return;
+    store(lang);
+    writeUrl(lang);
     render(lang);
   };
 
@@ -284,7 +220,41 @@
     button.addEventListener("click", () => setLang(button.dataset.lang));
   });
 
+  const showView = (name) => {
+    view = name;
+    applyView();
+    render(root.lang);
+  };
+
+  document.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const link = event.target.closest('a[href="#menu"], a[href="#websites"], .skip-link');
+    if (!link) return;
+    event.preventDefault();
+    if (link.classList.contains("skip-link")) {
+      // Jump without touching the address, which names the current view.
+      const main = document.getElementById("main");
+      main.focus();
+      main.scrollIntoView();
+      return;
+    }
+    const hash = link.getAttribute("href");
+    if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+    showView(viewFromHash());
+    window.scrollTo(0, 0);
+    // A link inside the view just hidden would drop keyboard focus.
+    if (!link.getClientRects().length) document.querySelector(`[data-view-link="${view}"]`).focus();
+  });
+
+  window.addEventListener("popstate", () => showView(viewFromHash()));
+
   const fromUrl = new URL(window.location.href).searchParams.get("lang");
-  const initial = [fromUrl, readStored()].find((lang) => lang && DICTS[lang]) || "sq";
+  const stored = readStored();
+  const initial = [fromUrl, stored].find(isLang) || detect();
+  // A shared ?lang link must not overwrite a language the visitor already chose.
+  if (!isLang(stored)) store(initial);
+  writeUrl(initial);
+  applyView();
   render(initial);
+  if (["#menu", "#websites"].includes(window.location.hash)) window.scrollTo(0, 0);
 })();

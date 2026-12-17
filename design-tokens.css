@@ -114,11 +114,14 @@
   --step-num-col: 3rem;
   --chat-max: 40rem;
 
-  /* Motion: color feedback only */
+  /* Motion: color feedback and one scroll reveal, which ui.js skips under reduced motion. */
   --duration-fast: 150ms;
+  --duration-reveal: 450ms;
+  --reveal-shift: 0.75rem;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
   --z-action-bar: 10;
+  --z-views: 9;
 }
 
 @media (prefers-reduced-motion: reduce) {
